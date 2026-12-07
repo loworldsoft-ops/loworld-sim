@@ -6,8 +6,8 @@ export const dynamic = 'force-dynamic'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Sim — The AI Workspace | Build, Deploy & Manage AI Agents',
-    short_name: 'Sim',
+    name: 'LOWORLD',
+    short_name: 'LOWORLD',
     description: `Sim is the open-source AI workspace where teams build, deploy, and manage AI agents. Connect ${INTEGRATION_COUNT_LABEL} integrations and every major LLM.`,
     start_url: '/',
     scope: '/',

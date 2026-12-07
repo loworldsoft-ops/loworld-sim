@@ -52,12 +52,12 @@ const SUMMARY_SHORT = `Sim is the open-source AI workspace where teams build, de
  */
 export const metadata: Metadata = {
   title: {
-    template: '%s | Sim',
-    default: 'Sim',
+    template: '%s | LOWORLD',
+    default: 'LOWORLD',
   },
   description: SUMMARY_SHORT,
-  applicationName: 'Sim',
-  authors: [{ name: 'Sim' }],
+  applicationName: 'LOWORLD',
+  authors: [{ name: 'LOWORLD' }],
   generator: 'Next.js',
   keywords: [
     'AI workspace',
@@ -81,8 +81,8 @@ export const metadata: Metadata = {
     'AI tools',
   ],
   referrer: 'origin-when-cross-origin',
-  creator: 'Sim',
-  publisher: 'Sim',
+  creator: 'LOWORLD',
+  publisher: 'LOWORLD',
   metadataBase: new URL(getBaseUrl()),
   robots: {
     index: true,
@@ -98,21 +98,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Sim',
+    title: 'LOWORLD',
     description: SUMMARY_FULL,
-    siteName: 'Sim',
+    siteName: 'LOWORLD',
     images: [
       {
         url: '/logo/426-240/reverse/small.png',
         width: 2130,
         height: 1200,
-        alt: 'Sim',
+        alt: 'LOWORLD',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sim',
+    title: 'LOWORLD',
     description: SUMMARY_FULL,
     images: ['/logo/426-240/reverse/small.png'],
     creator: '@simdotai',
@@ -141,7 +141,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Sim',
+    title: 'LOWORLD',
   },
   formatDetection: {
     telephone: false,

@@ -420,7 +420,7 @@ export default function LoginPage({
   return (
     <>
       <div className='au:space-y-[var(--auth-group-gap)]'>
-        <AuthHeader title='Sign in' description='Welcome back to Sim.' />
+        <AuthHeader title='Sign in' description='Welcome back to LOWORLD.' />
 
         {showTopSSO && (
           <SSOLoginButton callbackURL={callbackUrl} variant='primary' disabled={isLoading} />
