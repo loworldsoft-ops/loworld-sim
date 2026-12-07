@@ -1,7 +1,7 @@
 # LOWORLD Sim 이미지 빌드 — loworld 브랜치에 푸시하거나 Actions 화면에서 수동 실행
 # 기준: simstudioai/sim v0.9.66 + LOWORLD 브랜드 커밋
 # 결과: ghcr.io/<계정>/loworld-sim:<SIM 판>-loworld (+ :sha-<커밋>) — 로월드 서버가 받아 씀
-# 비공개 저장소 기본 실행 환경(메모리 약 7GB)이라 스왑 16GB 를 더해 next build(힙 8GB)를 버틴다
+# 비공개 저장소 기본 실행 환경(메모리 약 7GB)이라 스왑 32GB 를 더하고 Next 워커를 1개로 줄여 next build(힙 8GB)를 버틴다
 name: loworld-image
 
 on:
@@ -32,11 +32,11 @@ jobs:
           sudo docker image prune -af >/dev/null
           df -h /
 
-      - name: 스왑 16GB 추가
+      - name: 스왑 32GB 추가
         run: |
           sudo swapoff -a || true
           sudo rm -f /mnt/swapfile /swapfile
-          sudo fallocate -l 16G /swapfile
+          sudo fallocate -l 32G /swapfile
           sudo chmod 600 /swapfile
           sudo mkswap /swapfile
           sudo swapon /swapfile
@@ -60,6 +60,8 @@ jobs:
         with:
           context: .
           file: docker/app.Dockerfile
+          build-args: |
+            NEXT_BUILD_CPUS=1
           platforms: linux/amd64
           push: true
           tags: |

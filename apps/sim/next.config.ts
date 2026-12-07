@@ -178,6 +178,8 @@ const nextConfig: NextConfig = {
      */
     useTypeScriptCli: true,
     preloadEntriesOnStart: false,
+    // LOWORLD: 작은 빌드 서버(16GB)에서 정적 생성 워커 수를 줄여 메모리 초과를 막는다(빌드 인자 NEXT_BUILD_CPUS)
+    ...(process.env.NEXT_BUILD_CPUS ? { cpus: Number(process.env.NEXT_BUILD_CPUS) } : {}),
     /**
      * Under Turbopack this is not a no-op: the list feeds
      * `side_effect_free_packages` and is force-appended to `transpiledPackages`,
