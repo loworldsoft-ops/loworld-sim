@@ -1,0 +1,72 @@
+# LOWORLD Sim 이미지 빌드 — loworld 브랜치에 푸시하거나 Actions 화면에서 수동 실행
+# 결과: ghcr.io/<계정>/loworld-sim:<SIM 판>-loworld (+ :sha-<커밋>) — 로월드 서버가 받아 씀
+# 비공개 저장소 기본 실행 환경(메모리 약 7GB)이라 스왑 16GB 를 더해 next build(힙 8GB)를 버틴다
+name: loworld-image
+
+on:
+  push:
+    branches: [loworld]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: loworld-image
+  cancel-in-progress: true
+
+env:
+  SIM_VERSION: v0.9.66
+  IMAGE: ghcr.io/${{ github.repository_owner }}/loworld-sim
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: 디스크 비우기(쓰지 않는 도구)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune -af >/dev/null
+          df -h /
+
+      - name: 스왑 16GB 추가
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile /swapfile
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -m
+
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 이미지 이름(소문자)
+        id: img
+        run: echo "name=${IMAGE,,}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/app.Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.img.outputs.name }}:${{ env.SIM_VERSION }}-loworld
+            ${{ steps.img.outputs.name }}:sha-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: 메모리 기록
+        if: always()
+        run: free -m
